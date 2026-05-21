@@ -17,12 +17,13 @@ func main() {
 	// Load env
 	err := godotenv.Load()
 	if err != nil {
-		log.Fatal("❌ .env tidak ditemukan!")
+		log.Println("⚠️ .env tidak ditemukan, menggunakan environment variable bawaan.")
 	}
 
 	key := os.Getenv("SESSION_KEY")
 	if key == "" {
-		log.Fatal("❌ SESSION_KEY kosong di .env!")
+		key = "default-session-key-for-goobat"
+		log.Println("⚠️ SESSION_KEY kosong! Menggunakan default key.")
 	}
 
 	// Session store
@@ -54,11 +55,20 @@ func main() {
 	// Kita inisialisasi server agar DB tersedia sebelum Sync
 	server := controllers.Server{}
 
+// Cek PORT dari environment platform (seperti Railway/Heroku/Vercel)
+port := os.Getenv("PORT")
+if port == "" {
+	port = os.Getenv("APP_PORT")
+	if port == "" {
+		port = "9000"
+	}
+}
+
 // 1. Bungkus konfigurasi App
 appConfig := controllers.AppConfig{
     AppName: os.Getenv("APP_NAME"),
     AppEnv:  os.Getenv("APP_ENV"),
-    AppPort: os.Getenv("APP_PORT"),
+    AppPort: port,
     AppURL:  os.Getenv("APP_URL"),
 }
 

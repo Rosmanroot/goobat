@@ -24,12 +24,17 @@ func Run() {
 
 	err := godotenv.Load()
 	if err != nil {
-		log.Fatal("Error loading .env file")
+		log.Println("Warning: Error loading .env file, using system environment variables")
 	}
 
 	appConfig.AppName = getEnv("APP_NAME", "GoObat")
 	appConfig.AppEnv = getEnv("APP_ENV", "development")
-	appConfig.AppPort = getEnv("APP_PORT", "9000")
+	
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = getEnv("APP_PORT", "9000")
+	}
+	appConfig.AppPort = port
 	appConfig.AppURL = getEnv("APP_URL", "http://localhost:9000")
 
 	dbConfig.DBHost = getEnv("DB_HOST", "localhost")
