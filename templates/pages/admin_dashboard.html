@@ -1,0 +1,174 @@
+
+<style>
+
+.user-dashboard {
+    background: #5bc0de;
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.category-box {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    height: 100%;
+}
+
+.category-box h5 {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.category-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.category-box ul li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category-box ul li:last-child {
+    border-bottom: none;
+}
+
+.category-box ul li:hover {
+    color: #5bc0de;
+    padding-left: 10px;
+}
+
+.hero-card {
+    border-radius: 12px;
+    height: 420px;
+    background: linear-gradient(135deg, #31b0d5, #5bc0de);
+    color: white;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-card h2 {
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.hero-card p {
+    max-width: 520px;
+    font-size: 16px;
+    opacity: .95;
+}
+
+.hero-actions {
+    margin-top: 25px;
+}
+
+.hero-actions .btn {
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px 22px;
+}
+
+.info-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    height: 100%;
+    text-align: center;
+}
+
+.info-card h6 {
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.info-icon {
+    font-size: 36px;
+    color: #5bc0de;
+    margin-bottom: 15px;
+}
+</style>
+
+<div class="user-dashboard">
+
+    <div class="row">
+
+        <div class="col-lg-3 mb-4">
+            <div class="category-box">
+                <h5>KATEGORI OBAT</h5>
+                <ul>
+                    <li>Obat Umum</li>
+                    <li>Obat Resep Dokter</li>
+                    <li>Vitamin & Suplemen</li>
+                    <li>Perawatan Tubuh & Kulit</li>
+                    <li>Obat Herbal & Tradisional</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-9 mb-4">
+            <div class="hero-card">
+                <h2>BIOCARE Pharmacy</h2>
+                <p>
+                    Apotek online terpercaya untuk kebutuhan obat, vitamin,
+                    dan layanan konsultasi apoteker profesional.
+                </p>
+
+              <div class="hero-actions">
+    <a href="/admin/products" class="btn btn-light mr-2">
+        Lihat Produk
+    </a>
+</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="row mt-4">
+
+        <div class="col-md-4 mb-4">
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h6>Pengiriman Cepat</h6>
+                <p class="text-muted mb-0">
+                    Pesanan diproses dan dikirim dengan cepat dan aman.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h6>Konsultasi Apoteker</h6>
+                <p class="text-muted mb-0">
+                    Konsultasi gratis dengan apoteker profesional.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h6>Produk Terjamin</h6>
+                <p class="text-muted mb-0">
+                    Semua produk resmi & terdaftar BPOM.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+

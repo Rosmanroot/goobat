@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>BIOCARE Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    
+    <style>
+        :root { --biocare-blue: #5bc0de; --admin-dark: #2c2e3e; }
+        body { font-family: 'Open Sans', sans-serif; background-color: #f4f7f6; margin: 0; }
+        
+        .sidebar { 
+            width: 260px; 
+            min-height: 100vh; 
+            background: var(--admin-dark); 
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+        }
+        .sidebar .nav-link { color: rgba(255,255,255,0.7) !important; padding: 12px 25px; transition: 0.3s; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { 
+            color: white !important; 
+            background: rgba(255,255,255,0.1); 
+            border-left: 4px solid var(--biocare-blue); 
+        }
+        .logo-area { padding: 30px 25px; font-weight: bold; font-size: 1.5rem; color: var(--biocare-blue); }
+
+        .main-wrapper { margin-left: 260px; width: calc(100% - 260px); }
+        .header-blue { 
+            background: var(--biocare-blue); 
+            height: 300px; 
+            padding-top: 60px; 
+            color: white; 
+            text-align: left;
+            padding-left: 40px;
+        }
+        .content-container { margin-top: -120px; padding: 0 40px 40px 40px; }
+    </style>
+</head>
+<body>
+    <nav class="sidebar shadow">
+        <div class="logo-area"><i class="fas fa-shopping-bag"></i> BIOCARE <span class="text-white" style="font-size: 0.9rem;">Admin</span></div>
+        <div class="nav flex-column mt-3">
+            <a class="nav-link active" href="/admin/dashboard"><i class="fas fa-home mr-2"></i> Dashboard</a>
+            <a class="nav-link" href="/admin/products"><i class="fas fa-pills mr-2"></i> Products</a>
+            <a class="nav-link" href="/admin/order-dashboard"><i class="fas fa-shopping-cart mr-2"></i> Orders</a>
+            <a class="nav-link" href="/admin/user"><i class="fas fa-users mr-2"></i> Customers</a>
+            
+            <a class="nav-link mt-5" href="/logout">
+                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+            </a>
+        </div>
+        <div style="position: absolute; bottom: 20px; left: 25px; color: white;">
+            <img src="https://via.placeholder.com/35" class="rounded-circle mr-2"> 
+            <span class="small font-weight-bold">{{ .user.FirstName }}</span>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <header class="header-blue">
+            <h1 class="font-weight-bold">Selamat Datang, {{ .user.FirstName }}</h1>
+            <p class="opacity-8">Pantau semua aktivitas transaksi toko Anda di sini.</p>
+        </header>
+        
+        <div class="content-container">
+            {{ yield }}
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

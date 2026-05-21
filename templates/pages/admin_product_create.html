@@ -1,0 +1,50 @@
+<div class="card border-0 shadow-sm" style="border-radius: 12px;">
+    <div class="card-header bg-white border-0 py-4">
+        <h4 class="mb-0 font-weight-bold text-dark">Form Tambah Produk Baru</h4>
+    </div>
+    <div class="card-body">
+        <form action="/admin/products/store" method="POST" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Nama Obat</label>
+                    <input type="text" name="name" class="form-control" required placeholder="Masukkan nama obat">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Harga (Rp)</label>
+                    <input type="number" name="price" class="form-control" required placeholder="Contoh: 25000">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Stok</label>
+                    <input type="number" name="stock" class="form-control" required placeholder="0">
+                </div>
+                <div class="col-md-6 mb-3">
+    <label class="font-weight-bold">Kategori Obat</label>
+    <select name="category_id" class="form-control" required>
+        <option value="">-- Pilih Kategori --</option>
+        {{ range .categories }}
+            <option value="{{ .ID }}">{{ .Name }}</option>
+        {{ end }}
+    </ul>
+    </select>
+</div>
+
+
+
+<div class="col-md-12 mb-3">
+    <label class="font-weight-bold">Deskripsi Singkat</label>
+    <input type="text" name="short_description" class="form-control" placeholder="Ringkasan produk...">
+</div>
+
+
+                <div class="col-md-6 mb-3">
+                    <label class="font-weight-bold">Foto Produk</label>
+                   <input type="file" name="image" class="form-control-file" accept="image/*">
+                </div>
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-info px-5">Simpan ke Katalog</button>
+                    <a href="/admin/products" class="btn btn-light ml-2">Kembali</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

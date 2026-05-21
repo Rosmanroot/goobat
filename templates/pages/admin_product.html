@@ -1,0 +1,90 @@
+<div class="card border-0 shadow-sm" style="border-radius: 12px;">
+    <div class="card-header bg-white border-0 py-4 d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 font-weight-bold text-dark">Daftar Produk BIOCARE</h4>
+        <a href="/admin/products/create" class="btn btn-info px-4" style="border-radius: 8px;">
+            <i class="fas fa-plus mr-2"></i> Tambah Produk
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-items-center table-flush">
+            <thead class="bg-light">
+                <tr class="text-muted">
+                    <th style="width: 80px;">Foto</th> 
+                    <th>Nama Obat</th>
+                    <th>Kategori</th> 
+                    <th>Harga</th>
+                    <th style="width: 120px;">Stok</th>
+                    <th class="text-center" style="width: 120px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody style="vertical-align: middle;">
+                {{ range .products }}
+                <tr>
+                    <td>
+                        <div style="width: 60px; height: 60px; overflow: hidden; border-radius: 8px;"
+                             class="border shadow-sm bg-light d-flex align-items-center justify-content-center">
+                            {{ if gt (len .ProductImages) 0 }}
+                                <img src="/{{ (index .ProductImages 0).Path }}"
+                                     alt="{{ .Name }}"
+                                     style="width: 100%; height: 100%; object-fit: cover;">
+                            {{ else }}
+                                <i class="fas fa-image text-muted"></i>
+                            {{ end }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="text-dark font-weight-bold">{{ .Name }}</div>
+                        <small class="text-muted">{{ .Sku }}</small>
+                    </td>
+                    <td>
+                        {{ if .Categories }}
+                            {{ range .Categories }}
+                                <span class="badge badge-info font-weight-normal">{{ .Name }}</span>
+                            {{ end }}
+                        {{ else }}
+                            <span class="text-muted small">Tanpa Kategori</span>
+                        {{ end }}
+                    </td>
+                    <td class="text-dark font-weight-bold">Rp {{ .Price }}</td>
+                    <td>
+                        {{ if gt .Stock 10 }}
+                            <span class="badge badge-success px-3 py-2" style="border-radius: 10px; min-width: 80px;">{{ .Stock }} Unit</span>
+                        {{ else if gt .Stock 0 }}
+                            <span class="badge badge-warning px-3 py-2" style="border-radius: 10px; min-width: 80px;">Sisa {{ .Stock }}</span>
+                        {{ else }}
+                            <span class="badge badge-danger px-3 py-2" style="border-radius: 10px; min-width: 80px;">Habis</span>
+                        {{ end }}
+                    </td>
+                    <td class="text-center">
+                        <div class="btn-group">
+                            <a href="/admin/products/edit/{{ .ID }}" class="btn btn-sm btn-white border shadow-sm text-primary" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form action="/admin/products/delete/{{ .ID }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus produk ini?')">
+                                <button type="submit" class="btn btn-sm btn-white border shadow-sm text-danger" title="Hapus">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {{ else }}
+                <tr>
+                    <td colspan="6" class="text-center py-5 text-muted border-0"> 
+                        <i class="fas fa-box-open fa-3x mb-3 d-block text-light"></i>
+                        <p class="mb-0 font-weight-bold">Katalog Masih Kosong</p>
+                        <small>Klik tombol "Tambah Produk" untuk mulai mengisi data.</small>
+                    </td>
+                </tr>
+                {{ end }}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .table td {
+        padding: 1rem 0.75rem !important;
+        vertical-align: middle !important;
+    }
+</style>

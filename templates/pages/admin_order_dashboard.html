@@ -1,0 +1,77 @@
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="mb-0 font-weight-bold text-dark">Manajemen Database Pesanan</h4>
+    </div>
+    
+    <div class="row">
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm" style="border-radius: 12px; transition: 0.3s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="icon-shape bg-light text-info rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                            <i class="fas fa-users fa-lg"></i>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs font-weight-bold text-muted text-uppercase small">Total Pelanggan</div>
+                            <div class="h3 mb-0 font-weight-bold text-dark">{{ .countCustomers }}</div>
+                        </div>
+                    </div>
+                    <a href="/admin/customers" class="btn btn-info btn-block shadow-sm" style="border-radius: 8px;">
+                        <i class="fas fa-list mr-2"></i> Lihat Tabel Customer
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm" style="border-radius: 12px; transition: 0.3s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="icon-shape bg-light text-info rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                            <i class="fas fa-box fa-lg"></i>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs font-weight-bold text-muted text-uppercase small">Item Terjual</div>
+                            <div class="h3 mb-0 font-weight-bold text-dark">{{ .countItems }}</div>
+                        </div>
+                    </div>
+                    <a href="/admin/order-items" class="btn btn-info btn-block shadow-sm" style="border-radius: 8px;">
+                        <i class="fas fa-pills mr-2"></i> Lihat Tabel Items
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm" style="border-radius: 12px; transition: 0.3s;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="icon-shape bg-light text-info rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs font-weight-bold text-muted text-uppercase small">Total Transaksi</div>
+                            <div class="h3 mb-0 font-weight-bold text-dark">{{ .countOrders }}</div>
+                        </div>
+                    </div>
+                    <a href="/admin/orders" class="btn btn-info btn-block shadow-sm" style="border-radius: 8px;">
+                        <i class="fas fa-receipt mr-2"></i> Lihat Tabel Orders
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    .btn-info {
+        background-color: #5bc0de;
+        border: none;
+    }
+    .btn-info:hover {
+        background-color: #46b8da;
+    }
+</style>

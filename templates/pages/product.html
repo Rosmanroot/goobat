@@ -1,0 +1,120 @@
+{{ define "product" }}
+<section class="breadcrumb-section pb-3 pt-3">
+    <div class="container">
+        <ol class="breadcrumb" style="background: transparent; padding: 0;">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/products">Products</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ .product.Name}}</li>
+        </ol>
+    </div>
+</section>
+
+<section class="product-page pb-5 pt-2">
+    <div class="container">
+        <div class="row product-detail-inner bg-white shadow-sm p-4" style="border-radius: 20px;">
+            <div class="col-lg-6 col-md-6 col-12">
+                <div id="product-images" class="carousel slide" data-ride="carousel">
+                    <div class="carousel-inner" style="border-radius: 15px; overflow: hidden; border: 1px solid #f0f0f0; background-color: #f9f9f9;">
+    {{ range $i, $productImage := .product.ProductImages }}
+    <div class="carousel-item {{ if eq $i 0 }}active{{ end }}">
+        <div class="d-flex align-items-center justify-content-center" style="height: 450px; width: 100%;">
+            <img src="/{{ $productImage.Path }}" 
+                 alt="{{ $.product.Name }}" 
+                 style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;">
+        </div>
+    </div>
+    {{ else }}
+    <div class="carousel-item active">
+        <div class="d-flex align-items-center justify-content-center" style="height: 450px; width: 100%;">
+            <img src="https://placehold.jp/500x500.png" 
+                 alt="No Image" 
+                 style="max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain;">
+        </div>
+    </div>
+    {{ end }}
+</div>
+                    {{ if gt (len .product.ProductImages) 1 }}
+                    <ol class="carousel-indicators list-inline mt-3 position-relative">
+                        {{ range $i, $productImage := .product.ProductImages }}
+                        <li class="list-inline-item {{ if eq $i 0 }}active{{ end }}" style="width: 70px; height: 70px;">
+                            <a data-slide-to="{{ $i }}" data-target="#product-images">
+                                <img src="/{{ $productImage.Path }}" class="img-fluid border {{ if eq $i 0 }}border-primary{{ end }}" style="height: 100%; object-fit: cover; border-radius: 8px;">
+                            </a>
+                        </li>
+                        {{ end }}
+                    </ol>
+                    {{ end }}
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 col-12">
+                <div class="product-detail">
+                    <h2 class="font-weight-bold mb-2">{{ .product.Name }}</h2>
+                    <h3 class="text-primary font-weight-bold mb-4">IDR {{ .product.Price }}</h3>
+
+                    <div class="stock-status mb-4">
+                        {{ if gt .product.Stock 10 }}
+                            <span class="badge badge-pill badge-success px-3 py-2"><i class="fas fa-check-circle"></i> Stok Tersedia ({{ .product.Stock }})</span>
+                        {{ else if gt .product.Stock 0 }}
+                            <span class="badge badge-pill badge-warning px-3 py-2"><i class="fas fa-exclamation-triangle"></i> Stok Terbatas: Sisa {{ .product.Stock }}!</span>
+                        {{ else }}
+                            <span class="badge badge-pill badge-danger px-3 py-2"><i class="fas fa-times-circle"></i> Stok Habis</span>
+                        {{ end }}
+                    </div>
+
+                    <div class="short-description mb-4 text-muted">
+                        <p>{{ .product.ShortDescription }}</p>
+                    </div>
+
+                    {{ if .success }}<div class="alert alert-success">{{ .success }}</div>{{ end }}
+                    {{ if .error }}<div class="alert alert-danger">{{ .error }}</div>{{ end }}
+
+                    <div class="product-action mt-4">
+                        <form method="POST" action="/carts">
+                            <input type="hidden" name="product_id" value="{{ .product.ID }}"/>
+                            <div class="form-row align-items-center">
+                                <div class="col-3">
+                                    <input type="number" name="qty" class="form-control" value="1" min="1" max="{{ .product.Stock }}" {{ if le .product.Stock 0 }}disabled{{ end }} style="height: 45px; border-radius: 10px;">
+                                </div>
+                                <div class="col-9">
+                                    <button type="submit" class="btn btn-info btn-block shadow-sm" {{ if le .product.Stock 0 }}disabled{{ end }} style="height: 45px; border-radius: 10px; font-weight: bold;">
+                                        {{ if gt .product.Stock 0 }} <i class="fas fa-shopping-cart mr-2"></i> Tambahkan ke Keranjang {{ else }} Produk Tidak Tersedia {{ end }}
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="product-meta">
+                        <p class="mb-1"><strong>Kategori:</strong> 
+                            {{ range .product.Categories }}
+                                <a href="/products?category={{ .Slug }}" class="badge badge-light border ml-1">{{ .Name }}</a>
+                            {{ else }}
+                                <span class="text-muted small">Tanpa Kategori</span>
+                            {{ end }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+  <div class="short-description mb-2 text-muted">
+    <p class="mb-1">{{ .product.ShortDescription }}</p> 
+</div>
+
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .carousel-indicators li img { opacity: 0.6; transition: 0.3s; }
+    .carousel-indicators li.active img { opacity: 1; border-color: #17a2b8 !important; }
+    .badge-success { background-color: #28a745; }
+    .text-primary { color: #17a2b8 !important; }
+    .btn-info { background-color: #17a2b8; border-color: #17a2b8; }
+</style>
+{{ end }}

@@ -1,0 +1,69 @@
+<div class="card border-0 shadow-sm" style="border-radius: 12px;">
+    <div class="card-header bg-white border-0 py-4">
+        <h4 class="mb-0 font-weight-bold text-dark">Daftar Pelanggan Terdaftar</h4>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-items-center table-flush">
+            <thead class="bg-light">
+                <tr class="text-muted">
+                    <th>Nama Pelanggan</th>
+                    <th>Email</th>
+                    <th>Telepon</th>
+                    <th>Alamat / Lokasi</th>
+                    <th class="text-center">Terdaftar Pada</th>
+                </tr>
+            </thead>
+            <tbody style="vertical-align: middle;">
+                {{ range .customers }}
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mr-3" style="width: 40px; height: 40px; border: 1px solid #eee;">
+                                <i class="fas fa-user text-info"></i>
+                            </div>
+                            <div>
+                                <div class="text-dark font-weight-bold">{{ .FirstName }} {{ .LastName }}</div>
+                                <small class="text-muted">ID: {{ .ID }}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-dark">{{ .Email }}</td>
+                    <td>
+                        <span class="badge badge-light px-3 py-2 text-dark" style="border-radius: 8px;">
+                            <i class="fas fa-phone-alt mr-1 text-info small"></i> {{ .Phone }}
+                        </span>
+                    </td>
+                    <td>
+                        <small class="text-dark d-block font-weight-bold">{{ .Address1 }}</small>
+                        <small class="text-muted">{{ .CityName }}, {{ .ProvinceName }} {{ .PostCode }}</small>
+                    </td>
+                    <td class="text-center">
+                        <small class="text-muted">{{ .CreatedAt.Format "02 Jan 2006" }}</small>
+                    </td>
+                </tr>
+                {{ else }}
+                <tr>
+                    <td colspan="5" class="text-center py-5 text-muted border-0">
+                        <i class="fas fa-users-slash fa-3x mb-3 d-block text-light"></i>
+                        <p class="mb-0 font-weight-bold">Belum Ada Pelanggan</p>
+                        <small>Data pelanggan akan muncul secara otomatis setelah ada transaksi.</small>
+                    </td>
+                </tr>
+                {{ end }}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .table td {
+        padding: 1.2rem 0.75rem !important;
+        vertical-align: middle !important;
+    }
+    .table thead th {
+        border-top: 0;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+</style>
